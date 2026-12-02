@@ -1,12 +1,13 @@
 # Obydullah Fitness Content Manager
 
-![PHP](https://img.shields.io/badge/PHP-8.5-777BB4?logo=php&logoColor=white)
-![WordPress](https://img.shields.io/badge/WordPress-7.0-21759B?logo=wordpress&logoColor=white)
-![License](https://img.shields.io/badge/License-GPLv2-or-blue)
-![Version](https://img.shields.io/badge/Version-1.0.0-informational)
-![WordPress.org](https://img.shields.io/badge/WordPress.org-Plugin-21759B?logo=wordpress&logoColor=white)
+[![Download from WordPress.org](https://img.shields.io/badge/Download-WordPress.org-%230645ad?logo=wordpress&logoColor=white)](https://wordpress.org/plugins/obydullah-fitness-content-manager/)
 
-[View on WordPress.org](https://wordpress.org/plugins/obydullah-fitness-content-manager/)
+📌 **Download the latest stable release:** https://wordpress.org/plugins/obydullah-fitness-content-manager/
+
+![PHP](https://img.shields.io/badge/PHP-8.5-777BB4?logo=php&logoColor=white)
+![WordPress](https://img.shields.io/badge/WordPress-7.2-21759B?logo=wordpress&logoColor=white)
+![License](https://img.shields.io/badge/License-GPLv2-orange)
+![Version](https://img.shields.io/badge/Version-1.0.1-informational)
 
 A single-file procedural WordPress plugin providing custom post types, meta boxes, an admin dashboard, AJAX booking handler, and site-wide settings for the Fitness Theme.
 
@@ -35,8 +36,6 @@ A single-file procedural WordPress plugin providing custom post types, meta boxe
 2. Search for `Obydullah Fitness Content Manager`.
 3. Click **Install Now** and **Activate**.
 
-[View on WordPress.org](https://wordpress.org/plugins/obydullah-fitness-content-manager/)
-
 ### Manual Installation
 
 1. Download the plugin from [WordPress.org](https://wordpress.org/plugins/obydullah-fitness-content-manager/).
@@ -48,20 +47,20 @@ A single-file procedural WordPress plugin providing custom post types, meta boxe
 
 ### Custom Post Types
 
-| CPT Slug              | Label         | Purpose                | Meta Fields                                                   |
-| --------------------- | ------------- | ---------------------- | ------------------------------------------------------------- |
-| `ofcm_hero_slide`     | Hero Slides   | Homepage hero carousel | subtitle, description, btn_text, btn_url, btn2_text, btn2_url |
-| `ofcm_service`        | Services      | Service offerings grid | icon (emoji)                                                  |
-| `ofcm_testimonial`    | Testimonials  | Client reviews         | quote, role, rating (1-5), result                             |
-| `ofcm_pricing`        | Pricing Plans | Pricing cards          | price, period, features, popular, btn_text                    |
+| CPT Slug           | Label         | Purpose                | Meta Fields                                                   |
+| ------------------ | ------------- | ---------------------- | ------------------------------------------------------------- |
+| `ofcm_hero_slide`  | Hero Slides   | Homepage hero carousel | subtitle, description, btn_text, btn_url, btn2_text, btn2_url |
+| `ofcm_service`     | Services      | Service offerings grid | icon (emoji)                                                  |
+| `ofcm_testimonial` | Testimonials  | Client reviews         | quote, role, rating (1-5), result                             |
+| `ofcm_pricing`     | Pricing Plans | Pricing cards          | price, period, features, popular, btn_text                    |
 
 All meta keys use the `ofcm_` prefix to avoid conflicts. CPTs register under the **Obydullah Fitness Content Manager** top-level menu for automatic sub-navigation.
 
 Bookings are not a CPT — they live in a custom table:
 
-| Table                                | Purpose            | Columns                                                          |
-| ------------------------------------ | ------------------ | ---------------------------------------------------------------- |
-| `{prefix}ofcm_bookings`           | Form submissions | id, name, email, mobile, goal, message, status, created_at   |
+| Table                   | Purpose          | Columns                                                    |
+| ----------------------- | ---------------- | ---------------------------------------------------------- |
+| `{prefix}ofcm_bookings` | Form submissions | id, name, email, mobile, goal, message, status, created_at |
 
 The table is created with `dbDelta()` on plugin activation.
 
@@ -73,10 +72,10 @@ Drop the shortcode on any page or post:
 [ofcm_booking_form title="Book Your Session"]
 ```
 
-| Attribute | Default       | Purpose                    |
-| --------- | ------------- | -------------------------- |
-| `title`   | *(none)*      | Optional heading above the form |
-| `button`  | `Book a Session` | Submit button label    |
+| Attribute | Default          | Purpose                         |
+| --------- | ---------------- | ------------------------------- |
+| `title`   | _(none)_         | Optional heading above the form |
+| `button`  | `Book a Session` | Submit button label             |
 
 The submission runs via `fetch()` to `admin-ajax.php`:
 
@@ -97,13 +96,13 @@ The script is registered on `init` and enqueued by the shortcode, so a page with
 
 The shortcode emits no stylesheet — the theme styles it. The class names it relies on:
 
-| Class                              | Element                          |
-| ---------------------------------- | -------------------------------- |
-| `ofcm-booking`                     | Shortcode wrapper                |
-| `ofcm-booking-form`                | The `<form>` (what the JS binds to) |
-| `ofcm-booking-form__title`         | Optional heading                 |
-| `ofcm-booking-form__status`        | Result region, gains `is-success` or `is-error` |
-| `ofcm-booking-form__noscript`      | `<noscript>` fallback            |
+| Class                         | Element                                         |
+| ----------------------------- | ----------------------------------------------- |
+| `ofcm-booking`                | Shortcode wrapper                               |
+| `ofcm-booking-form`           | The `<form>` (what the JS binds to)             |
+| `ofcm-booking-form__title`    | Optional heading                                |
+| `ofcm-booking-form__status`   | Result region, gains `is-success` or `is-error` |
+| `ofcm-booking-form__noscript` | `<noscript>` fallback                           |
 
 ### Managing Bookings
 
