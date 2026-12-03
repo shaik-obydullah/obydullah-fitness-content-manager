@@ -1,15 +1,15 @@
 # Obydullah Fitness Content Manager
 
 [![Download from WordPress.org](https://img.shields.io/badge/Download-WordPress.org-%230645ad?logo=wordpress&logoColor=white)](https://wordpress.org/plugins/obydullah-fitness-content-manager/)
-
-📌 **Download the latest stable release:** https://wordpress.org/plugins/obydullah-fitness-content-manager/
-
 ![PHP](https://img.shields.io/badge/PHP-8.5-777BB4?logo=php&logoColor=white)
 ![WordPress](https://img.shields.io/badge/WordPress-7.2-21759B?logo=wordpress&logoColor=white)
 ![License](https://img.shields.io/badge/License-GPLv2-orange)
-![Version](https://img.shields.io/badge/Version-1.0.1-informational)
+![Version](https://img.shields.io/badge/Version-1.0.0-informational)
 
 A single-file procedural WordPress plugin providing custom post types, meta boxes, an admin dashboard, AJAX booking handler, and site-wide settings for the Fitness Theme.
+
+- **Version:** 1.0.0
+- **Requires:** WordPress 6.5+, PHP 8.0+
 
 ## Features
 
@@ -22,11 +22,6 @@ A single-file procedural WordPress plugin providing custom post types, meta boxe
 - Site settings (Contact, Social Links, About, Stats & Rating) stored in `wp_options`
 - Admin-only CPTs — content is not publicly queryable
 - `show_in_rest` enabled on content CPTs for Gutenberg compatibility
-
-## Requirements
-
-- WordPress 6.2+ (for the `%i` identifier placeholder in `$wpdb->prepare()`)
-- PHP 8.0+
 
 ## Installation
 

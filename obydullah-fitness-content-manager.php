@@ -7,7 +7,7 @@
  * Author: Shaik Obydullah
  * Author URI: https://obydullah.com
  * Text Domain: obydullah-fitness-content-manager
- * Requires at least: 6.2
+ * Requires at least: 6.5
  * Requires PHP: 8.0
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -218,10 +218,12 @@ function ofcm_render_hero_slide_meta_box( $post ) {
         </th>
         <td><input type="text" id="ofcm_slide_subtitle" name="ofcm_slide_subtitle"
                 value="<?php echo esc_attr( $subtitle ); ?>" class="widefat"
-                placeholder="<?php esc_attr_e( 'e.g., TRANSFORM YOUR BODY', 'obydullah-fitness-content-manager' ); ?>"></td>
+                placeholder="<?php esc_attr_e( 'e.g., TRANSFORM YOUR BODY', 'obydullah-fitness-content-manager' ); ?>">
+        </td>
     </tr>
     <tr>
-        <th><label for="ofcm_slide_description"><?php esc_html_e( 'Description', 'obydullah-fitness-content-manager' ); ?></label>
+        <th><label
+                for="ofcm_slide_description"><?php esc_html_e( 'Description', 'obydullah-fitness-content-manager' ); ?></label>
         </th>
         <td><textarea id="ofcm_slide_description" name="ofcm_slide_description" rows="3" class="large-text"
                 placeholder="<?php esc_attr_e( 'Short description for this slide...', 'obydullah-fitness-content-manager' ); ?>"><?php echo esc_textarea( $description ); ?></textarea>
@@ -261,7 +263,8 @@ function ofcm_render_hero_slide_meta_box( $post ) {
     </tr>
 </table>
 <p class="description">
-    <?php esc_html_e( 'Upload a featured image to use as the slide background.', 'obydullah-fitness-content-manager' ); ?></p>
+    <?php esc_html_e( 'Upload a featured image to use as the slide background.', 'obydullah-fitness-content-manager' ); ?>
+</p>
 <?php
 }
 
@@ -338,7 +341,8 @@ function ofcm_render_service_meta_box( $post ) {
         </th>
         <td><input type="text" id="ofcm_service_icon" name="ofcm_service_icon" value="<?php echo esc_attr( $icon ); ?>"
                 class="regular-text"
-                placeholder="<?php esc_attr_e( 'e.g., 🏋️ or fa-dumbbell', 'obydullah-fitness-content-manager' ); ?>"></td>
+                placeholder="<?php esc_attr_e( 'e.g., 🏋️ or fa-dumbbell', 'obydullah-fitness-content-manager' ); ?>">
+        </td>
     </tr>
 </table>
 <p class="description">
@@ -484,13 +488,16 @@ function ofcm_render_pricing_meta_box( $post ) {
     ?>
 <table class="form-table">
     <tr>
-        <th><label for="ofcm_pricing_price"><?php esc_html_e( 'Price', 'obydullah-fitness-content-manager' ); ?></label></th>
+        <th><label for="ofcm_pricing_price"><?php esc_html_e( 'Price', 'obydullah-fitness-content-manager' ); ?></label>
+        </th>
         <td><input type="text" id="ofcm_pricing_price" name="ofcm_pricing_price"
                 value="<?php echo esc_attr( $price ); ?>" class="regular-text"
                 placeholder="<?php esc_attr_e( '$79', 'obydullah-fitness-content-manager' ); ?>"></td>
     </tr>
     <tr>
-        <th><label for="ofcm_pricing_period"><?php esc_html_e( 'Period', 'obydullah-fitness-content-manager' ); ?></label></th>
+        <th><label
+                for="ofcm_pricing_period"><?php esc_html_e( 'Period', 'obydullah-fitness-content-manager' ); ?></label>
+        </th>
         <td><input type="text" id="ofcm_pricing_period" name="ofcm_pricing_period"
                 value="<?php echo esc_attr( $period ); ?>" class="regular-text"
                 placeholder="<?php esc_attr_e( '/mo', 'obydullah-fitness-content-manager' ); ?>"></td>
@@ -509,7 +516,8 @@ function ofcm_render_pricing_meta_box( $post ) {
                 <?php esc_html_e( 'Highlight this plan', 'obydullah-fitness-content-manager' ); ?></label></td>
     </tr>
     <tr>
-        <th><label for="ofcm_pricing_btn_text"><?php esc_html_e( 'Button Text', 'obydullah-fitness-content-manager' ); ?></label>
+        <th><label
+                for="ofcm_pricing_btn_text"><?php esc_html_e( 'Button Text', 'obydullah-fitness-content-manager' ); ?></label>
         </th>
         <td><input type="text" id="ofcm_pricing_btn_text" name="ofcm_pricing_btn_text"
                 value="<?php echo esc_attr( $btn_text ); ?>" class="regular-text"
@@ -1058,66 +1066,68 @@ function ofcm_booking_form_shortcode( $atts ) {
 
     ob_start();
     ?>
-    <div class="ofcm-booking">
-        <?php if ( $atts['title'] ) : ?>
-            <h2 class="ofcm-booking-form__title"><?php echo esc_html( $atts['title'] ); ?></h2>
-        <?php endif; ?>
+<div class="ofcm-booking">
+    <?php if ( $atts['title'] ) : ?>
+    <h2 class="ofcm-booking-form__title"><?php echo esc_html( $atts['title'] ); ?></h2>
+    <?php endif; ?>
 
-        <?php // The ofcm-booking-form class is what ofcm-booking-form.js binds to. ?>
-        <form class="ofcm-booking-form" method="post"
-            action="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
-            <input type="hidden" name="action" value="ofcm_submit_booking">
-            <input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'ofcm_booking_nonce' ) ); ?>">
+    <?php // The ofcm-booking-form class is what ofcm-booking-form.js binds to. ?>
+    <form class="ofcm-booking-form" method="post" action="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
+        <input type="hidden" name="action" value="ofcm_submit_booking">
+        <input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'ofcm_booking_nonce' ) ); ?>">
 
-            <p>
-                <label for="ofcm-booking-name"><?php esc_html_e( 'Name', 'obydullah-fitness-content-manager' ); ?> <span aria-hidden="true">*</span></label>
-                <input type="text" id="ofcm-booking-name" name="name" required>
-            </p>
-            <p>
-                <label for="ofcm-booking-email"><?php esc_html_e( 'Email', 'obydullah-fitness-content-manager' ); ?> <span aria-hidden="true">*</span></label>
-                <input type="email" id="ofcm-booking-email" name="email" required>
-            </p>
-            <p>
-                <label for="ofcm-booking-phone"><?php esc_html_e( 'Phone', 'obydullah-fitness-content-manager' ); ?></label>
-                <input type="tel" id="ofcm-booking-phone" name="phone">
-            </p>
-            <p>
-                <label for="ofcm-booking-goal"><?php esc_html_e( 'Goal', 'obydullah-fitness-content-manager' ); ?></label>
-                <select id="ofcm-booking-goal" name="goal">
-                    <?php foreach ( ofcm_booking_goals() as $value => $label ) : ?>
-                        <option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $label ); ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </p>
-            <p>
-                <label for="ofcm-booking-message"><?php esc_html_e( 'Message', 'obydullah-fitness-content-manager' ); ?></label>
-                <textarea id="ofcm-booking-message" name="message" rows="5"></textarea>
-            </p>
-            <p>
-                <button type="submit"><?php echo esc_html( $atts['button'] ); ?></button>
-            </p>
-            <p class="ofcm-booking-form__status" role="status" aria-live="polite"></p>
-        </form>
+        <p>
+            <label for="ofcm-booking-name"><?php esc_html_e( 'Name', 'obydullah-fitness-content-manager' ); ?> <span
+                    aria-hidden="true">*</span></label>
+            <input type="text" id="ofcm-booking-name" name="name" required>
+        </p>
+        <p>
+            <label for="ofcm-booking-email"><?php esc_html_e( 'Email', 'obydullah-fitness-content-manager' ); ?> <span
+                    aria-hidden="true">*</span></label>
+            <input type="email" id="ofcm-booking-email" name="email" required>
+        </p>
+        <p>
+            <label for="ofcm-booking-phone"><?php esc_html_e( 'Phone', 'obydullah-fitness-content-manager' ); ?></label>
+            <input type="tel" id="ofcm-booking-phone" name="phone">
+        </p>
+        <p>
+            <label for="ofcm-booking-goal"><?php esc_html_e( 'Goal', 'obydullah-fitness-content-manager' ); ?></label>
+            <select id="ofcm-booking-goal" name="goal">
+                <?php foreach ( ofcm_booking_goals() as $value => $label ) : ?>
+                <option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $label ); ?></option>
+                <?php endforeach; ?>
+            </select>
+        </p>
+        <p>
+            <label
+                for="ofcm-booking-message"><?php esc_html_e( 'Message', 'obydullah-fitness-content-manager' ); ?></label>
+            <textarea id="ofcm-booking-message" name="message" rows="5"></textarea>
+        </p>
+        <p>
+            <button type="submit"><?php echo esc_html( $atts['button'] ); ?></button>
+        </p>
+        <p class="ofcm-booking-form__status" role="status" aria-live="polite"></p>
+    </form>
 
-        <noscript>
-            <p class="ofcm-booking-form__noscript">
-                <?php
+    <noscript>
+        <p class="ofcm-booking-form__noscript">
+            <?php
                 esc_html_e( 'This form needs JavaScript enabled.', 'obydullah-fitness-content-manager' );
 
                 $contact_email = get_option( 'ofcm_contact_email', '' );
 
                 if ( $contact_email ) {
                     ?>
-                    <a href="<?php echo esc_url( 'mailto:' . $contact_email ); ?>"><?php echo esc_html( $contact_email ); ?></a>
-                    <?php
+            <a href="<?php echo esc_url( 'mailto:' . $contact_email ); ?>"><?php echo esc_html( $contact_email ); ?></a>
+            <?php
                 } else {
                     esc_html_e( 'Please contact us directly and we will get back to you.', 'obydullah-fitness-content-manager' );
                 }
                 ?>
-            </p>
-        </noscript>
-    </div>
-    <?php
+        </p>
+    </noscript>
+</div>
+<?php
     return ob_get_clean();
 }
 add_shortcode( 'ofcm_booking_form', 'ofcm_booking_form_shortcode' );
@@ -1183,7 +1193,8 @@ function ofcm_render_settings_page() {
                         for="ofcm_contact_email"><?php esc_html_e( 'Email Address', 'obydullah-fitness-content-manager' ); ?></label>
                 </th>
                 <td><input type="email" id="ofcm_contact_email" name="ofcm_contact_email"
-                        value="<?php echo esc_attr( $setting( 'ofcm_contact_email', 'alex@example.com' ) ); ?>" class="regular-text">
+                        value="<?php echo esc_attr( $setting( 'ofcm_contact_email', 'alex@example.com' ) ); ?>"
+                        class="regular-text">
                 </td>
             </tr>
             <tr>
@@ -1191,7 +1202,8 @@ function ofcm_render_settings_page() {
                         for="ofcm_contact_phone"><?php esc_html_e( 'Phone Number', 'obydullah-fitness-content-manager' ); ?></label>
                 </th>
                 <td><input type="text" id="ofcm_contact_phone" name="ofcm_contact_phone"
-                        value="<?php echo esc_attr( $setting( 'ofcm_contact_phone', '+1 (555) 123-4567' ) ); ?>" class="regular-text">
+                        value="<?php echo esc_attr( $setting( 'ofcm_contact_phone', '+1 (555) 123-4567' ) ); ?>"
+                        class="regular-text">
                 </td>
             </tr>
             <tr>
@@ -1211,28 +1223,32 @@ function ofcm_render_settings_page() {
                         for="ofcm_social_instagram"><?php esc_html_e( 'Instagram URL', 'obydullah-fitness-content-manager' ); ?></label>
                 </th>
                 <td><input type="url" id="ofcm_social_instagram" name="ofcm_social_instagram"
-                        value="<?php echo esc_attr( $setting( 'ofcm_social_instagram', '#' ) ); ?>" class="regular-text"></td>
+                        value="<?php echo esc_attr( $setting( 'ofcm_social_instagram', '#' ) ); ?>"
+                        class="regular-text"></td>
             </tr>
             <tr>
                 <th><label
                         for="ofcm_social_youtube"><?php esc_html_e( 'YouTube URL', 'obydullah-fitness-content-manager' ); ?></label>
                 </th>
                 <td><input type="url" id="ofcm_social_youtube" name="ofcm_social_youtube"
-                        value="<?php echo esc_attr( $setting( 'ofcm_social_youtube', '#' ) ); ?>" class="regular-text"></td>
+                        value="<?php echo esc_attr( $setting( 'ofcm_social_youtube', '#' ) ); ?>" class="regular-text">
+                </td>
             </tr>
             <tr>
                 <th><label
                         for="ofcm_social_tiktok"><?php esc_html_e( 'TikTok URL', 'obydullah-fitness-content-manager' ); ?></label>
                 </th>
                 <td><input type="url" id="ofcm_social_tiktok" name="ofcm_social_tiktok"
-                        value="<?php echo esc_attr( $setting( 'ofcm_social_tiktok', '#' ) ); ?>" class="regular-text"></td>
+                        value="<?php echo esc_attr( $setting( 'ofcm_social_tiktok', '#' ) ); ?>" class="regular-text">
+                </td>
             </tr>
             <tr>
                 <th><label
                         for="ofcm_social_linkedin"><?php esc_html_e( 'LinkedIn URL', 'obydullah-fitness-content-manager' ); ?></label>
                 </th>
                 <td><input type="url" id="ofcm_social_linkedin" name="ofcm_social_linkedin"
-                        value="<?php echo esc_attr( $setting( 'ofcm_social_linkedin', '#' ) ); ?>" class="regular-text"></td>
+                        value="<?php echo esc_attr( $setting( 'ofcm_social_linkedin', '#' ) ); ?>" class="regular-text">
+                </td>
             </tr>
         </table>
 
@@ -1259,7 +1275,8 @@ function ofcm_render_settings_page() {
                         for="ofcm_about_coach_name"><?php esc_html_e( 'Coach Name', 'obydullah-fitness-content-manager' ); ?></label>
                 </th>
                 <td><input type="text" id="ofcm_about_coach_name" name="ofcm_about_coach_name"
-                        value="<?php echo esc_attr( $setting( 'ofcm_about_coach_name', 'Alex Rivera' ) ); ?>" class="regular-text"></td>
+                        value="<?php echo esc_attr( $setting( 'ofcm_about_coach_name', 'Alex Rivera' ) ); ?>"
+                        class="regular-text"></td>
             </tr>
             <tr>
                 <th><label
@@ -1294,48 +1311,56 @@ function ofcm_render_settings_page() {
                         for="ofcm_about_stat1_number"><?php esc_html_e( 'Stat 1 Number', 'obydullah-fitness-content-manager' ); ?></label>
                 </th>
                 <td><input type="text" id="ofcm_about_stat1_number" name="ofcm_about_stat1_number"
-                        value="<?php echo esc_attr( $setting( 'ofcm_about_stat1_number', '500+' ) ); ?>" class="regular-text"></td>
+                        value="<?php echo esc_attr( $setting( 'ofcm_about_stat1_number', '500+' ) ); ?>"
+                        class="regular-text"></td>
             </tr>
             <tr>
                 <th><label
                         for="ofcm_about_stat1_label"><?php esc_html_e( 'Stat 1 Label', 'obydullah-fitness-content-manager' ); ?></label>
                 </th>
                 <td><input type="text" id="ofcm_about_stat1_label" name="ofcm_about_stat1_label"
-                        value="<?php echo esc_attr( $setting( 'ofcm_about_stat1_label', 'Clients' ) ); ?>" class="regular-text"></td>
+                        value="<?php echo esc_attr( $setting( 'ofcm_about_stat1_label', 'Clients' ) ); ?>"
+                        class="regular-text"></td>
             </tr>
             <tr>
                 <th><label
                         for="ofcm_about_stat2_number"><?php esc_html_e( 'Stat 2 Number', 'obydullah-fitness-content-manager' ); ?></label>
                 </th>
                 <td><input type="text" id="ofcm_about_stat2_number" name="ofcm_about_stat2_number"
-                        value="<?php echo esc_attr( $setting( 'ofcm_about_stat2_number', '97%' ) ); ?>" class="regular-text"></td>
+                        value="<?php echo esc_attr( $setting( 'ofcm_about_stat2_number', '97%' ) ); ?>"
+                        class="regular-text"></td>
             </tr>
             <tr>
                 <th><label
                         for="ofcm_about_stat2_label"><?php esc_html_e( 'Stat 2 Label', 'obydullah-fitness-content-manager' ); ?></label>
                 </th>
                 <td><input type="text" id="ofcm_about_stat2_label" name="ofcm_about_stat2_label"
-                        value="<?php echo esc_attr( $setting( 'ofcm_about_stat2_label', 'Success Rate' ) ); ?>" class="regular-text"></td>
+                        value="<?php echo esc_attr( $setting( 'ofcm_about_stat2_label', 'Success Rate' ) ); ?>"
+                        class="regular-text"></td>
             </tr>
             <tr>
                 <th><label
                         for="ofcm_about_stat3_number"><?php esc_html_e( 'Stat 3 Number', 'obydullah-fitness-content-manager' ); ?></label>
                 </th>
                 <td><input type="text" id="ofcm_about_stat3_number" name="ofcm_about_stat3_number"
-                        value="<?php echo esc_attr( $setting( 'ofcm_about_stat3_number', '8yr' ) ); ?>" class="regular-text"></td>
+                        value="<?php echo esc_attr( $setting( 'ofcm_about_stat3_number', '8yr' ) ); ?>"
+                        class="regular-text"></td>
             </tr>
             <tr>
                 <th><label
                         for="ofcm_about_stat3_label"><?php esc_html_e( 'Stat 3 Label', 'obydullah-fitness-content-manager' ); ?></label>
                 </th>
                 <td><input type="text" id="ofcm_about_stat3_label" name="ofcm_about_stat3_label"
-                        value="<?php echo esc_attr( $setting( 'ofcm_about_stat3_label', 'Experience' ) ); ?>" class="regular-text"></td>
+                        value="<?php echo esc_attr( $setting( 'ofcm_about_stat3_label', 'Experience' ) ); ?>"
+                        class="regular-text"></td>
             </tr>
             <tr>
-                <th><label for="ofcm_about_rating"><?php esc_html_e( 'Rating', 'obydullah-fitness-content-manager' ); ?></label>
+                <th><label
+                        for="ofcm_about_rating"><?php esc_html_e( 'Rating', 'obydullah-fitness-content-manager' ); ?></label>
                 </th>
                 <td><input type="text" id="ofcm_about_rating" name="ofcm_about_rating"
-                        value="<?php echo esc_attr( $setting( 'ofcm_about_rating', '4.9 / 5.0' ) ); ?>" class="regular-text"></td>
+                        value="<?php echo esc_attr( $setting( 'ofcm_about_rating', '4.9 / 5.0' ) ); ?>"
+                        class="regular-text"></td>
             </tr>
             <tr>
                 <th><label
